@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f6f3;
+  --color-ink: #1c1e1f;
+  --color-ink-soft: #5b6163;
+  --color-signal: #0e6e64;
+  --color-signal-soft: #e4f1ee;
+  --color-fault: #b4392b;
+  --color-fault-soft: #fbe8e5;
+  --color-caution: #b8791a;
+  --color-caution-soft: #fbf0de;
+  --color-line: #dedcd5;
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Respect reduced-motion preferences for the log-feed entry animation. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.row-in {
+  animation: rowIn 200ms ease-out;
+}
